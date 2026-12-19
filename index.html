@@ -54,20 +54,63 @@
 }
 .hero-text{grid-column:1 / 8}
 .eyebrow{font:500 .9375rem/1.2 var(--sans);color:var(--muted);margin-bottom:clamp(14px, 2vh, 22px)}
-.hero h1{
-  font:500 clamp(4rem, 1.6rem + 9.4vw, 9.75rem)/.92 var(--serif);letter-spacing:-.035em;
-  margin-bottom:clamp(22px, 3.4vh, 36px);margin-left:-.04em;
-}
+.hero-name{margin:0 0 clamp(18px, 3vh, 30px)}
+.hero-name .hero-sig{width:clamp(300px, 21vw + 160px, 560px);margin:0 0 0 -1.5%}
 .lede{font-size:clamp(1.125rem, 1rem + .5vw, 1.375rem);line-height:1.6;color:var(--ink-2);max-width:27em}
 .hero .socials{margin-top:clamp(24px, 3.6vh, 36px)}
 
 .hero-text{grid-row:1}
-.hero-visual{grid-column:7 / 13;grid-row:1;justify-self:end;align-self:center;width:100%;max-width:600px;margin-top:clamp(40px, 12vh, 140px)}
+.hero-visual{grid-column:8 / 13;grid-row:1;justify-self:end;align-self:center;width:100%;max-width:470px}
 /* The signature, large. Strokes are thinned so the pen keeps the same weight it has at 150px. */
 .hero-sig{width:100%;max-width:none;margin:0}
-.hero-sig path{stroke-width:1.25}
-.hero-sig path:nth-child(3),.hero-sig path:nth-child(4),.hero-sig path:nth-child(5){stroke-width:1.45}
-.hero-sig path:nth-child(7){stroke-width:.85}
+.hero-sig path{stroke-width:1.55}
+.hero-sig path:nth-child(3),.hero-sig path:nth-child(4),.hero-sig path:nth-child(5){stroke-width:1.8}
+.hero-sig path:nth-child(7){stroke-width:1.05}
+
+/* Hero run card: one automation, step by step, on a loop */
+.run{
+  position:relative;margin:0;padding:18px 18px 16px;border:1px solid var(--line);border-radius:var(--r-lg);
+  background:var(--bg-2);box-shadow:0 30px 80px -40px color-mix(in oklab, var(--accent) 45%, transparent);
+  transition:transform .35s var(--ease), border-color .35s var(--ease);
+}
+.run::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 60% at 100% 0%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 60%)}
+.run:hover{transform:translateY(-2px);border-color:var(--line-2, var(--line))}
+.run-bar{position:relative;display:flex;align-items:center;gap:12px;padding:0 0 14px 6px;border-bottom:1px solid var(--line)}
+.run-name{font:600 .9375rem/1.2 var(--display);color:var(--ink);letter-spacing:-.01em}
+.run-live{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-size:.8125rem;color:var(--muted)}
+.run-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 color-mix(in oklab, var(--accent) 50%, transparent);animation:run-ping 1.6s ease-out infinite}
+.run.is-done .run-live::before{background:#3fb37f;animation:none}
+.run.is-paused .run-live::before{animation:none;opacity:.5}
+@keyframes run-ping{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.run-pause{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;background:transparent;cursor:pointer;margin:-8px -6px -8px 0;border-radius:50%;color:var(--muted);transition:color .2s, background-color .2s}
+.run-pause:hover{color:var(--ink);background:color-mix(in oklab, var(--ink) 8%, transparent)}
+.run-pause svg{width:14px;height:14px}
+.run-pause .i-play,.run.is-paused .run-pause .i-pause{display:none}
+.run.is-paused .run-pause .i-play{display:block}
+.run-steps{position:relative;padding:6px 0 4px;--rp:0}
+.run-steps::before,.run-steps::after{content:"";position:absolute;left:24px;top:34px;bottom:34px;width:1px;background:var(--line)}
+.run-steps::after{width:2px;margin-left:-.5px;background:var(--accent);transform-origin:top;transform:scaleY(var(--rp));transition:transform .6s var(--ease)}
+.run-step{position:relative;z-index:1;display:grid;grid-template-columns:38px minmax(0,1fr) 22px;gap:14px;align-items:center;padding:11px 6px 11px 5px;opacity:.32;transition:opacity .4s var(--ease)}
+.run-step.is-on,.run-step.is-ok{opacity:1}
+.run-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:border-color .4s, box-shadow .4s}
+.run-step.is-on .run-ic{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in oklab, var(--accent) 16%, transparent)}
+.run-ic img,.run-ic svg{width:18px;height:18px}
+.run-txt{display:grid;gap:2px;min-width:0}
+.run-txt b{font:600 .9375rem/1.25 var(--display);color:var(--ink);letter-spacing:-.005em}
+.run-d{font-size:.8125rem;line-height:1.4;color:var(--muted);min-height:1.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.run-meter{display:block;height:4px;margin-top:6px;border-radius:4px;background:var(--line);overflow:hidden}
+.run-meter i{display:block;height:100%;width:100%;border-radius:inherit;background:var(--accent);transform-origin:left;transform:scaleX(var(--v, 0));transition:transform .9s var(--ease)}
+.run-st{position:relative;display:grid;place-items:center;width:22px;height:22px;color:var(--accent)}
+.run-st svg{width:16px;height:16px;opacity:0;transform:scale(.4);transition:opacity .25s, transform .35s cubic-bezier(.3,1.5,.5,1)}
+.run-spin{position:absolute;inset:3px;border-radius:50%;border:2px solid color-mix(in oklab, var(--accent) 25%, transparent);border-top-color:var(--accent);opacity:0}
+.run-step.is-on .run-spin{opacity:1;animation:run-spin .8s linear infinite}
+.run-step.is-ok .run-st svg{opacity:1;transform:none}
+@keyframes run-spin{to{transform:rotate(1turn)}}
+.run-foot{display:flex;justify-content:space-between;gap:12px;padding:14px 6px 0;border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
+.run-foot b{font:600 .8125rem/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;margin-left:4px}
+.run-steps,.run-foot{transition:opacity .45s var(--ease)}
+.run.is-reset .run-steps,.run.is-reset .run-foot{opacity:0}
 
 /* Trusted by */
 .brands{padding-block:clamp(64px, 8vw, 112px) clamp(8px, 2vw, 24px)}
@@ -150,12 +193,14 @@
 @media (max-width:1100px){
   .hero-text{grid-column:1 / 8}
   .hero-visual{grid-column:8 / 13}
+  .run{padding:14px 12px 12px}
+  .run-step{gap:10px}
 }
 @media (max-width:900px){
   .grid12{grid-template-columns:minmax(0,1fr)}
   .grid12 > *, .head h2, .head p, .hero-text, .hero-visual, .case-body, .case-meta, .service:nth-child(n){grid-column:1 / -1;grid-row:auto}
   .hero .wrap{min-height:0;row-gap:clamp(32px, 6vw, 56px)}
-  .hero-visual{justify-self:start;max-width:min(100%, 520px);margin:0 0 0 -2%}
+  .hero-visual{justify-self:start;max-width:min(100%, 520px)}
   .head{align-items:start}
   .brand-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
   .case-meta{padding-top:0}
@@ -163,7 +208,7 @@
 }
 @media (max-width:640px){
   .hero .wrap{padding-top:calc(var(--nav-h) + 32px);padding-bottom:48px}
-  .hero h1{font-size:clamp(3.5rem, 18vw, 5.5rem)}
+  .hero-name .hero-sig{width:min(100%, 360px)}
   .hero-visual{max-width:100%}
     .brand{min-height:88px;padding:16px}
   .flow{grid-template-columns:auto minmax(12px,1fr) auto minmax(12px,1fr) auto;padding:22px 10px}
@@ -209,7 +254,30 @@
     <div class="wrap grid12">
       <div class="hero-text">
         <p class="eyebrow enter" style="--d:1">AI automation &amp; education</p>
-        <h1 id="hero-title" class="enter" style="--d:2">Omar Flores</h1>
+        <h1 id="hero-title" class="hero-name enter" style="--d:2"><span class="sr-only">Omar Flores</span>
+          <svg
+            class="of-signature hero-sig"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 260 82"
+            aria-hidden="true"
+            focusable="false"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.55"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <g transform="rotate(-5 130 44) skewX(-9) translate(9 -1)">
+              <path pathLength="1" d="M37 24C21 24-3 63 14 66C31 70 65 17 45 15C36 13 23 27 27 42C31 55 49 45 56 39L49 56Q72 29 64 46L58 56Q82 31 74 48Q69 59 86 46"/>
+              <path pathLength="1" d="M98 42C95 33 77 54 85 55Q89 56 99 43Q95 57 104 50L114 39L108 54Q115 43 124 41L130 42"/>
+              <path pathLength="1" stroke-width="3" d="M155 21Q141 48 134 69"/>
+              <path pathLength="1" stroke-width="3" d="M119 33C112 22 202 10 219 15"/>
+              <path pathLength="1" stroke-width="3" d="M127 46Q153 38 171 38"/>
+              <path pathLength="1" d="M145 59Q177 40 184 23C187 15 149 65 170 55L186 45C181 44 171 59 182 54C194 47 190 42 185 44Q184 50 194 47L202 41L195 54Q204 40 210 44L219 43C223 37 205 48 208 53Q212 58 232 41Q236 38 238 40Q227 42 231 47L235 50Q238 54 223 55L248 47"/>
+              <path pathLength="1" stroke-width="1.65" d="M54 69Q139 57 238 62Q188 63 160 70"/>
+            </g>
+          </svg>
+        </h1>
         <p class="lede enter" style="--d:3">I help people master AI agents, build automations, and turn their skills into real income.</p>
         <ul class="socials enter" style="--d:4" aria-label="Follow Omar">
           <li><a class="social" href="https://www.youtube.com/@omarperezf" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="-0.48 3.065 24.96 17.87" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
@@ -217,29 +285,48 @@
           <li><a class="social" href="https://www.linkedin.com/in/omarrflores" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M218.123122,218.127392 L180.191928,218.127392 L180.191928,158.724263 C180.191928,144.559023 179.939053,126.323993 160.463756,126.323993 C140.707926,126.323993 137.685284,141.757585 137.685284,157.692986 L137.685284,218.123441 L99.7540894,218.123441 L99.7540894,95.9665207 L136.168036,95.9665207 L136.168036,112.660562 L136.677736,112.660562 C144.102746,99.9650027 157.908637,92.3824528 172.605689,92.9280076 C211.050535,92.9280076 218.138927,118.216023 218.138927,151.114151 L218.123122,218.127392 Z M56.9550587,79.2685282 C44.7981969,79.2707099 34.9413443,69.4171797 34.9391618,57.260052 C34.93698,45.1029244 44.7902948,35.2458562 56.9471566,35.2436736 C69.1040185,35.2414916 78.9608713,45.0950217 78.963054,57.2521493 C78.9641017,63.090208 76.6459976,68.6895714 72.5186979,72.8184433 C68.3913982,76.9473153 62.7929898,79.26748 56.9550587,79.2685282 M75.9206558,218.127392 L37.94995,218.127392 L37.94995,95.9665207 L75.9206558,95.9665207 L75.9206558,218.127392 Z M237.033403,0.0182577091 L18.8895249,0.0182577091 C8.57959469,-0.0980923971 0.124827038,8.16056231 -0.001,18.4706066 L-0.001,237.524091 C0.120519052,247.839103 8.57460631,256.105934 18.8895249,255.9977 L237.033403,255.9977 C247.368728,256.125818 255.855922,247.859464 255.999,237.524091 L255.999,18.4548016 C255.851624,8.12438979 247.363742,-0.133792868 237.033403,0.000790807055"/></svg></a></li>
         </ul>
       </div>
-      <div class="hero-visual">
-        <svg
-          class="of-signature hero-sig"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 260 82"
-          aria-label="Omar Flores"
-          role="img"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.55"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <g transform="rotate(-5 130 44) skewX(-9) translate(9 -1)">
-            <path pathLength="1" d="M37 24C21 24-3 63 14 66C31 70 65 17 45 15C36 13 23 27 27 42C31 55 49 45 56 39L49 56Q72 29 64 46L58 56Q82 31 74 48Q69 59 86 46"/>
-            <path pathLength="1" d="M98 42C95 33 77 54 85 55Q89 56 99 43Q95 57 104 50L114 39L108 54Q115 43 124 41L130 42"/>
-            <path pathLength="1" stroke-width="3" d="M155 21Q141 48 134 69"/>
-            <path pathLength="1" stroke-width="3" d="M119 33C112 22 202 10 219 15"/>
-            <path pathLength="1" stroke-width="3" d="M127 46Q153 38 171 38"/>
-            <path pathLength="1" d="M145 59Q177 40 184 23C187 15 149 65 170 55L186 45C181 44 171 59 182 54C194 47 190 42 185 44Q184 50 194 47L202 41L195 54Q204 40 210 44L219 43C223 37 205 48 208 53Q212 58 232 41Q236 38 238 40Q227 42 231 47L235 50Q238 54 223 55L248 47"/>
-            <path pathLength="1" stroke-width="1.65" d="M54 69Q139 57 238 62Q188 63 160 70"/>
-          </g>
-        </svg>
+      <div class="hero-visual enter" style="--d:5">
+        <figure class="run" data-run aria-label="Example automation: a new lead is scored, researched, answered and booked without anyone touching it">
+          <div class="run-bar">
+            <span class="run-name">Lead to booked call</span>
+            <span class="run-live" data-status>Running</span>
+            <button class="run-pause" type="button" data-pause aria-pressed="false" aria-label="Pause the demo">
+              <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3.8v8.4l6.5-4.2z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <ol class="run-steps" aria-hidden="true">
+            <li class="run-step" data-step="0">
+              <span class="run-ic"><img src="/assets/icons/make.svg" alt="" width="18" height="18"></span>
+              <span class="run-txt"><b>New lead captured</b><span class="run-d" data-f="lead"></span></span>
+              <span class="run-st" aria-hidden="true"><i class="run-spin"></i><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </li>
+            <li class="run-step" data-step="1">
+              <span class="run-ic"><img src="/assets/icons/claude.svg" alt="" width="18" height="18"></span>
+              <span class="run-txt"><b>Claude scores the fit</b><span class="run-d" data-f="score"></span><span class="run-meter"><i></i></span></span>
+              <span class="run-st" aria-hidden="true"><i class="run-spin"></i><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </li>
+            <li class="run-step" data-step="2">
+              <span class="run-ic"><img src="/assets/icons/apify-icon.svg" alt="" width="18" height="18"></span>
+              <span class="run-txt"><b>Research pulled</b><span class="run-d" data-f="research"></span></span>
+              <span class="run-st" aria-hidden="true"><i class="run-spin"></i><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </li>
+            <li class="run-step" data-step="3">
+              <span class="run-ic"><img class="ic-ink" src="/assets/icons/openai.svg" alt="" width="18" height="18"></span>
+              <span class="run-txt"><b>Reply drafted</b><span class="run-d" data-f="reply"></span></span>
+              <span class="run-st" aria-hidden="true"><i class="run-spin"></i><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </li>
+            <li class="run-step" data-step="4">
+              <span class="run-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+              <span class="run-txt"><b>Call booked</b><span class="run-d" data-f="booked"></span></span>
+              <span class="run-st" aria-hidden="true"><i class="run-spin"></i><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </li>
+          </ol>
+          <div class="run-foot" aria-hidden="true">
+            <span>Finished in <b data-f="time">0.0s</b></span>
+            <span>People involved <b>0</b></span>
+          </div>
+        </figure>
       </div>
     </div>
   </section>
@@ -418,6 +505,105 @@
 </footer>
 
 <script src="/assets/site.js"></script>
+<script>
+/* Hero run card: plays one automation step by step, then the next lead. */
+(() => {
+  const card = document.querySelector('[data-run]');
+  if (!card) return;
+  const leads = [
+    { lead: 'Maria G., med spa in Austin', score: 92, research: 'Website, 214 Google reviews, Instagram', reply: '“Hi Maria, loved your before-and-after posts…”', booked: 'Thu 10:30, added to the CRM', time: 11.8 },
+    { lead: 'Dev R., roofing company in Tampa', score: 88, research: 'Website, 96 reviews, two crews', reply: '“Hi Dev, saw you cover all of Tampa Bay…”', booked: 'Fri 2:00, added to the CRM', time: 9.4 },
+    { lead: 'Lena K., online store on Shopify', score: 95, research: 'Store, 1,200 products, ads running', reply: '“Hi Lena, your catalog is a great fit…”', booked: 'Mon 9:15, added to the CRM', time: 12.6 }
+  ];
+  const steps = [...card.querySelectorAll('.run-step')];
+  const list = card.querySelector('.run-steps');
+  const meter = card.querySelector('.run-meter i');
+  const status = card.querySelector('[data-status]');
+  const pauseBtn = card.querySelector('[data-pause]');
+  const f = (name) => card.querySelector(`[data-f="${name}"]`);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const STEP = 1100, HOLD = 2600;
+  let n = 0, i = -1, timer = 0, paused = false, visible = true, typing = 0;
+
+  const fill = (d) => {
+    f('lead').textContent = d.lead;
+    f('score').textContent = `Fit score ${d.score} out of 100`;
+    f('research').textContent = d.research;
+    f('reply').textContent = d.reply;
+    f('booked').textContent = d.booked;
+  };
+  const typeOut = (el, text) => {
+    clearInterval(typing);
+    let k = 0;
+    el.textContent = '';
+    typing = setInterval(() => { el.textContent = text.slice(0, ++k); if (k >= text.length) clearInterval(typing); }, 22);
+  };
+  const progress = (k) => list.style.setProperty('--rp', Math.max(0, Math.min(1, k / (steps.length - 1))));
+  const showDone = (d) => {
+    fill(d);
+    steps.forEach((s) => { s.classList.remove('is-on'); s.classList.add('is-ok'); });
+    meter.style.setProperty('--v', d.score / 100);
+    progress(steps.length - 1);
+    f('time').textContent = d.time.toFixed(1) + 's';
+    card.classList.add('is-done');
+    status.textContent = 'Done';
+  };
+  const reset = () => {
+    steps.forEach((s) => s.classList.remove('is-on', 'is-ok'));
+    meter.style.setProperty('--v', 0);
+    progress(0);
+    card.querySelectorAll('.run-d').forEach((el) => { el.textContent = ''; });
+    f('time').textContent = '0.0s';
+    card.classList.remove('is-done');
+    status.textContent = 'Running';
+  };
+
+  if (reduce) { showDone(leads[0]); pauseBtn.hidden = true; return; }
+
+  const tick = () => {
+    clearTimeout(timer);
+    if (paused || !visible) return;
+    const d = leads[n];
+    if (i === steps.length) {           // finished run: fade, then the next lead
+      card.classList.add('is-reset');
+      timer = setTimeout(() => { n = (n + 1) % leads.length; i = -1; reset(); card.classList.remove('is-reset'); tick(); }, 500);
+      return;
+    }
+    if (i >= 0) { steps[i].classList.remove('is-on'); steps[i].classList.add('is-ok'); }
+    i += 1;
+    if (i < steps.length) {
+      const s = steps[i], field = s.querySelector('.run-d').dataset.f;
+      s.classList.add('is-on');
+      progress(i);
+      if (field === 'reply') typeOut(f('reply'), d.reply);
+      else f(field).textContent = field === 'score' ? `Fit score ${d.score} out of 100` : d[field];
+      if (field === 'score') requestAnimationFrame(() => meter.style.setProperty('--v', d.score / 100));
+      f('time').textContent = (d.time * (i + 1) / steps.length).toFixed(1) + 's';
+      timer = setTimeout(tick, STEP);
+    } else {
+      f('time').textContent = d.time.toFixed(1) + 's';
+      card.classList.add('is-done');
+      status.textContent = 'Done';
+      timer = setTimeout(tick, HOLD);
+    }
+  };
+
+  pauseBtn.addEventListener('click', () => {
+    paused = !paused;
+    card.classList.toggle('is-paused', paused);
+    pauseBtn.setAttribute('aria-pressed', String(paused));
+    pauseBtn.setAttribute('aria-label', paused ? 'Play the demo' : 'Pause the demo');
+    if (!card.classList.contains('is-done')) status.textContent = paused ? 'Paused' : 'Running';
+    tick();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; tick(); }).observe(card);
+  }
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; tick(); });
+  reset();
+  timer = setTimeout(tick, 900);
+})();
+</script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
