@@ -48,9 +48,10 @@
 
 /* Hero */
 .hero{position:relative;overflow:hidden}
+/* Sized by its content, not the viewport: the space around it stays even at every screen height. */
 .hero .wrap{
-  position:relative;min-height:100svh;align-items:center;row-gap:40px;
-  padding-block:calc(var(--nav-h) + clamp(24px, 5vh, 56px)) clamp(32px, 6vh, 72px);
+  position:relative;align-items:center;row-gap:40px;
+  padding-block:calc(var(--nav-h) + clamp(32px, 6vw, 88px)) clamp(32px, 4vw, 56px);
 }
 .hero-text{grid-column:1 / 8}
 .eyebrow{font:500 .9375rem/1.2 var(--sans);color:var(--muted);margin-bottom:clamp(14px, 2vh, 22px)}
@@ -156,7 +157,7 @@
 @media (max-width:900px){
   .grid12{grid-template-columns:minmax(0,1fr)}
   .grid12 > *, .head h2, .head p, .hero-text, .hero-visual, .case-body, .case-meta, .service:nth-child(n){grid-column:1 / -1;grid-row:auto}
-  .hero .wrap{min-height:0;row-gap:clamp(32px, 6vw, 56px)}
+  .hero .wrap{row-gap:clamp(32px, 6vw, 56px)}
   .hero-visual{justify-self:center;max-width:min(100%, 320px);margin:0}
   .head{align-items:start}
   .brand-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
