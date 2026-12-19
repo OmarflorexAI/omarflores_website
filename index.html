@@ -77,28 +77,23 @@
 .orb.has-gl .orb-face{display:none}
 
 /* Trusted by */
-.brands{padding-block:clamp(64px, 8vw, 112px) clamp(8px, 2vw, 24px)}
-.brands h2{text-align:center;font-size:clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);margin-bottom:clamp(28px, 4vw, 48px)}
-.brand-grid{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:14px}
+.brands{padding-block:clamp(48px, 6vw, 88px) clamp(8px, 2vw, 24px)}
+.brands h2{text-align:center;font-size:clamp(1.375rem, 1.15rem + 1vw, 2rem);margin-bottom:clamp(22px, 3vw, 36px)}
+.brand-grid{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:12px}
+/* Logos come from one sprite (/assets/brands/logos.svg). Text parts use currentColor and brand colours
+   are color-mix(brand, currentColor) by --k, so one transition takes the tile from its quiet tone to full colour. */
+@property --k{syntax:'<percentage>';inherits:true;initial-value:0%}
 .brand{
-  display:flex;align-items:center;justify-content:center;gap:10px;min-height:clamp(96px, 9vw, 128px);padding:20px;
-  border:1px solid var(--line);border-radius:var(--radius);background:color-mix(in oklab, var(--surface) 70%, transparent);
-  color:var(--mono-logo);transition:border-color .35s var(--ease), color .35s var(--ease), background-color .35s var(--ease);
+  --k:0%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:clamp(76px, 6.5vw, 96px);padding:14px 18px;
+  border:1px solid var(--line);border-radius:var(--radius);background:color-mix(in oklab, var(--surface) 60%, transparent);
+  color:color-mix(in oklab, var(--ink) 58%, var(--bg));
+  transition:--k .5s var(--ease), color .5s var(--ease), background-color .5s var(--ease), border-color .5s var(--ease);
 }
-.brand:hover{border-color:var(--line-2);background:var(--surface);color:var(--ink)}
-/* Two sharp copies of each real logo: one quiet tone at rest, its own colours on hover.
-   Only opacity animates, so the logo is never redrawn at a lower resolution mid-transition (that was the blur). */
-.logo-stack{position:relative;display:grid;flex:0 1 auto;min-width:0;max-width:100%}
-.logo-stack > *{grid-area:1 / 1}
-.brand-logo{display:block;width:auto;max-width:100%;object-fit:contain;filter:var(--logo-tone);transition:opacity .4s var(--ease)}
-.brand-logo--color{filter:none;opacity:0}
-.brand:hover .brand-logo{opacity:0}
-.brand:hover .brand-logo--color{opacity:1}
-.brand-word{font:700 1.4375rem/1 var(--display);letter-spacing:-.035em;transition:color .35s var(--ease)}
-[data-theme="dark"] .brand{--logo-tone:brightness(0) invert(.86)}
-[data-theme="light"] .brand{--logo-tone:brightness(0) invert(.17)}
-/* VEED's lime mark disappears on a light tile, so its tile darkens on hover in the light theme */
-[data-theme="light"] .brand-veed:hover{background:#121211;border-color:#121211;color:#f6f4ef}
+@media (hover:hover){
+  .brand:hover{--k:100%;color:var(--ink);background:var(--surface);border-color:var(--line-2)}
+}
+.brand-svg{display:block;height:var(--lh);width:auto;max-width:100%;overflow:visible}
+.brand-word{font:700 1.3125rem/1 var(--display);letter-spacing:-.035em}
 
 /* Client results */
 .cases{border-top:1px solid var(--line)}
@@ -172,7 +167,9 @@
   .hero .wrap{padding-top:calc(var(--nav-h) + 32px);padding-bottom:48px}
   .hero-name .hero-sig{width:min(100%, 360px)}
   .hero-visual{max-width:100%}
-    .brand{min-height:88px;padding:16px}
+  .brand{min-height:72px;padding:12px}
+  .brand-svg{height:calc(var(--lh) * .82)}
+  .brand-word{font-size:1.125rem}
   .flow{grid-template-columns:auto minmax(12px,1fr) auto minmax(12px,1fr) auto;padding:22px 10px}
   .node{min-width:0;gap:6px;padding:6px 10px;font-size:.75rem;min-height:40px}
   .node svg{width:14px;height:14px}
@@ -258,16 +255,16 @@
 
   <section class="brands" id="brands" aria-labelledby="brands-title">
     <div class="wrap">
-      <h2 id="brands-title">Trusted by teams at</h2>
+      <h2 id="brands-title">Trusted by builders at</h2>
       <ul class="brand-grid">
-        <li class="brand"><span class="logo-stack"><img class="brand-logo" src="/assets/brands/google.svg" alt="" width="112" height="37" loading="lazy" decoding="async"><img class="brand-logo brand-logo--color" aria-hidden="true" src="/assets/brands/google.svg" alt="" width="112" height="37" loading="lazy" decoding="async"></span><span class="sr-only">Google</span></li>
-        <li class="brand"><span class="logo-stack"><img class="brand-logo" src="/assets/brands/upwork.svg" alt="" width="118" height="35" loading="lazy" decoding="async"><img class="brand-logo brand-logo--color" aria-hidden="true" src="/assets/brands/upwork.svg" alt="" width="118" height="35" loading="lazy" decoding="async"></span><span class="sr-only">Upwork</span></li>
-        <li class="brand"><span class="logo-stack"><img class="brand-logo" src="/assets/brands/make.svg" alt="" width="38" height="27" loading="lazy" decoding="async"><img class="brand-logo brand-logo--color" aria-hidden="true" src="/assets/brands/make.svg" alt="" width="38" height="27" loading="lazy" decoding="async"></span><span class="brand-word" aria-hidden="true">make</span><span class="sr-only">Make</span></li>
-        <li class="brand"><span class="logo-stack"><img class="brand-logo" src="/assets/brands/n8n.svg" alt="" width="118" height="33" loading="lazy" decoding="async"><img class="brand-logo brand-logo--color" aria-hidden="true" src="/assets/brands/n8n.svg" alt="" width="118" height="33" loading="lazy" decoding="async"></span><span class="sr-only">n8n</span></li>
-        <li class="brand"><span class="logo-stack"><img class="brand-logo" src="/assets/brands/apify.svg" alt="" width="116" height="32" loading="lazy" decoding="async"><img class="brand-logo brand-logo--color" aria-hidden="true" src="/assets/brands/apify.svg" alt="" width="116" height="32" loading="lazy" decoding="async"></span><span class="sr-only">Apify</span></li>
-        <li class="brand brand-veed"><span class="logo-stack"><img class="brand-logo" src="/assets/brands/veed.svg" alt="" width="36" height="27" loading="lazy" decoding="async"><img class="brand-logo brand-logo--color" aria-hidden="true" src="/assets/brands/veed.svg" alt="" width="36" height="27" loading="lazy" decoding="async"></span><span class="brand-word" aria-hidden="true">VEED</span><span class="sr-only">VEED</span></li>
-        <li class="brand"><span class="logo-stack"><img class="brand-logo" src="/assets/brands/minimax.svg" alt="" width="128" height="31" loading="lazy" decoding="async"><img class="brand-logo brand-logo--color" aria-hidden="true" src="/assets/brands/minimax.svg" alt="" width="128" height="31" loading="lazy" decoding="async"></span><span class="sr-only">MiniMax</span></li>
-        <li class="brand"><span class="logo-stack"><img class="brand-logo" src="/assets/brands/udemy.svg" alt="" width="100" height="38" loading="lazy" decoding="async"><img class="brand-logo brand-logo--color" aria-hidden="true" src="/assets/brands/udemy.svg" alt="" width="100" height="38" loading="lazy" decoding="async"></span><span class="sr-only">Udemy</span></li>
+        <li class="brand"><svg class="brand-svg" viewBox="0 0 91.4 30" width="91.4" height="30" style="--lh:30px" aria-hidden="true" focusable="false"><use href="/assets/brands/logos.svg#google" width="100%" height="100%"/></svg><span class="sr-only">Google</span></li>
+        <li class="brand"><svg class="brand-svg" viewBox="0 0 90.3 27" width="90.3" height="27" style="--lh:27px" aria-hidden="true" focusable="false"><use href="/assets/brands/logos.svg#upwork" width="100%" height="100%"/></svg><span class="sr-only">Upwork</span></li>
+        <li class="brand"><svg class="brand-svg" viewBox="0 0 33.3 24" width="33.3" height="24" style="--lh:24px" aria-hidden="true" focusable="false"><use href="/assets/brands/logos.svg#make" width="100%" height="100%"/></svg><span class="brand-word" aria-hidden="true">make</span><span class="sr-only">Make</span></li>
+        <li class="brand"><svg class="brand-svg" viewBox="0 0 93.1 26" width="93.1" height="26" style="--lh:26px" aria-hidden="true" focusable="false"><use href="/assets/brands/logos.svg#n8n" width="100%" height="100%"/></svg><span class="sr-only">n8n</span></li>
+        <li class="brand"><svg class="brand-svg" viewBox="0 0 93.8 26" width="93.8" height="26" style="--lh:26px" aria-hidden="true" focusable="false"><use href="/assets/brands/logos.svg#apify" width="100%" height="100%"/></svg><span class="sr-only">Apify</span></li>
+        <li class="brand"><svg class="brand-svg" viewBox="0 0 112.8 21" width="112.8" height="21" style="--lh:21px" aria-hidden="true" focusable="false"><use href="/assets/brands/logos.svg#keychron" width="100%" height="100%"/></svg><span class="sr-only">Keychron</span></li>
+        <li class="brand"><svg class="brand-svg" viewBox="0 0 116.8 30" width="116.8" height="30" style="--lh:30px" aria-hidden="true" focusable="false"><use href="/assets/brands/logos.svg#raycast" width="100%" height="100%"/></svg><span class="sr-only">Raycast</span></li>
+        <li class="brand"><svg class="brand-svg" viewBox="0 0 123.1 31" width="123.1" height="31" style="--lh:31px" aria-hidden="true" focusable="false"><use href="/assets/brands/logos.svg#perplexity" width="100%" height="100%"/></svg><span class="sr-only">Perplexity</span></li>
       </ul>
     </div>
   </section>
