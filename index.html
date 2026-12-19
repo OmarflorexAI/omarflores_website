@@ -60,57 +60,21 @@
 .hero .socials{margin-top:clamp(24px, 3.6vh, 36px)}
 
 .hero-text{grid-row:1}
-.hero-visual{grid-column:8 / 13;grid-row:1;justify-self:end;align-self:center;width:100%;max-width:470px}
+.hero-visual{grid-column:7 / 13;grid-row:1;justify-self:end;align-self:center;width:100%;max-width:480px}
 /* The signature, large. Strokes are thinned so the pen keeps the same weight it has at 150px. */
 .hero-sig{width:100%;max-width:none;margin:0}
 .hero-sig path{stroke-width:1.55}
 .hero-sig path:nth-child(3),.hero-sig path:nth-child(4),.hero-sig path:nth-child(5){stroke-width:1.8}
 .hero-sig path:nth-child(7){stroke-width:1.05}
 
-/* Hero run card: one automation, step by step, on a loop */
-.run{
-  position:relative;margin:0;padding:18px 18px 16px;border:1px solid var(--line);border-radius:var(--r-lg);
-  background:var(--bg-2);box-shadow:0 30px 80px -40px color-mix(in oklab, var(--accent) 45%, transparent);
-  transition:transform .35s var(--ease), border-color .35s var(--ease);
-}
-.run::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(120% 60% at 100% 0%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 60%)}
-.run:hover{transform:translateY(-2px);border-color:var(--line-2, var(--line))}
-.run-bar{position:relative;display:flex;align-items:center;gap:12px;padding:0 0 14px 6px;border-bottom:1px solid var(--line)}
-.run-name{font:600 .9375rem/1.2 var(--display);color:var(--ink);letter-spacing:-.01em}
-.run-live{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-size:.8125rem;color:var(--muted)}
-.run-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 color-mix(in oklab, var(--accent) 50%, transparent);animation:run-ping 1.6s ease-out infinite}
-.run.is-done .run-live::before{background:#3fb37f;animation:none}
-.run.is-paused .run-live::before{animation:none;opacity:.5}
-@keyframes run-ping{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.run-pause{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;background:transparent;cursor:pointer;margin:-8px -6px -8px 0;border-radius:50%;color:var(--muted);transition:color .2s, background-color .2s}
-.run-pause:hover{color:var(--ink);background:color-mix(in oklab, var(--ink) 8%, transparent)}
-.run-pause svg{width:14px;height:14px}
-.run-pause .i-play,.run.is-paused .run-pause .i-pause{display:none}
-.run.is-paused .run-pause .i-play{display:block}
-.run-steps{position:relative;padding:6px 0 4px;--rp:0}
-.run-steps::before,.run-steps::after{content:"";position:absolute;left:24px;top:34px;bottom:34px;width:1px;background:var(--line)}
-.run-steps::after{width:2px;margin-left:-.5px;background:var(--accent);transform-origin:top;transform:scaleY(var(--rp));transition:transform .6s var(--ease)}
-.run-step{position:relative;z-index:1;display:grid;grid-template-columns:38px minmax(0,1fr) 22px;gap:14px;align-items:center;padding:11px 6px 11px 5px;opacity:.32;transition:opacity .4s var(--ease)}
-.run-step.is-on,.run-step.is-ok{opacity:1}
-.run-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:border-color .4s, box-shadow .4s}
-.run-step.is-on .run-ic{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in oklab, var(--accent) 16%, transparent)}
-.run-ic img,.run-ic svg{width:18px;height:18px}
-.run-txt{display:grid;gap:2px;min-width:0}
-.run-txt b{font:600 .9375rem/1.25 var(--display);color:var(--ink);letter-spacing:-.005em}
-.run-d{font-size:.8125rem;line-height:1.4;color:var(--muted);min-height:1.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.run-meter{display:block;height:4px;margin-top:6px;border-radius:4px;background:var(--line);overflow:hidden}
-.run-meter i{display:block;height:100%;width:100%;border-radius:inherit;background:var(--accent);transform-origin:left;transform:scaleX(var(--v, 0));transition:transform .9s var(--ease)}
-.run-st{position:relative;display:grid;place-items:center;width:22px;height:22px;color:var(--accent)}
-.run-st svg{width:16px;height:16px;opacity:0;transform:scale(.4);transition:opacity .25s, transform .35s cubic-bezier(.3,1.5,.5,1)}
-.run-spin{position:absolute;inset:3px;border-radius:50%;border:2px solid color-mix(in oklab, var(--accent) 25%, transparent);border-top-color:var(--accent);opacity:0}
-.run-step.is-on .run-spin{opacity:1;animation:run-spin .8s linear infinite}
-.run-step.is-ok .run-st svg{opacity:1;transform:none}
-@keyframes run-spin{to{transform:rotate(1turn)}}
-.run-foot{display:flex;justify-content:space-between;gap:12px;padding:14px 6px 0;border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
-.run-foot b{font:600 .8125rem/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;margin-left:4px}
-.run-steps,.run-foot{transition:opacity .45s var(--ease)}
-.run.is-reset .run-steps,.run.is-reset .run-foot{opacity:0}
+/* Hero orb: WebGL in /assets/orb.js. Body is --ink, eyes are --bg, so it flips with the theme. */
+.orb{position:relative;width:min(100%, 440px, 72vw);aspect-ratio:1;margin-inline:auto}
+.orb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.orb-face{position:absolute;inset:2%;border-radius:50%;background:var(--ink)}
+.orb-face span{position:absolute;top:34%;width:13%;height:28%;border-radius:999px;background:var(--bg)}
+.orb-face span:first-child{left:31%}
+.orb-face span:last-child{left:56%}
+.orb.has-gl .orb-face{display:none}
 
 /* Trusted by */
 .brands{padding-block:clamp(64px, 8vw, 112px) clamp(8px, 2vw, 24px)}
@@ -193,14 +157,12 @@
 @media (max-width:1100px){
   .hero-text{grid-column:1 / 8}
   .hero-visual{grid-column:8 / 13}
-  .run{padding:14px 12px 12px}
-  .run-step{gap:10px}
 }
 @media (max-width:900px){
   .grid12{grid-template-columns:minmax(0,1fr)}
   .grid12 > *, .head h2, .head p, .hero-text, .hero-visual, .case-body, .case-meta, .service:nth-child(n){grid-column:1 / -1;grid-row:auto}
   .hero .wrap{min-height:0;row-gap:clamp(32px, 6vw, 56px)}
-  .hero-visual{justify-self:start;max-width:min(100%, 520px)}
+  .hero-visual{justify-self:center;max-width:min(100%, 320px);margin:0}
   .head{align-items:start}
   .brand-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
   .case-meta{padding-top:0}
@@ -286,47 +248,10 @@
         </ul>
       </div>
       <div class="hero-visual enter" style="--d:5">
-        <figure class="run" data-run aria-label="Example automation: a new lead is scored, researched, answered and booked without anyone touching it">
-          <div class="run-bar">
-            <span class="run-name">Lead to booked call</span>
-            <span class="run-live" data-status>Running</span>
-            <button class="run-pause" type="button" data-pause aria-pressed="false" aria-label="Pause the demo">
-              <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3.8v8.4l6.5-4.2z" fill="currentColor"/></svg>
-            </button>
-          </div>
-          <ol class="run-steps" aria-hidden="true">
-            <li class="run-step" data-step="0">
-              <span class="run-ic"><img src="/assets/icons/make.svg" alt="" width="18" height="18"></span>
-              <span class="run-txt"><b>New lead captured</b><span class="run-d" data-f="lead"></span></span>
-              <span class="run-st" aria-hidden="true"><i class="run-spin"></i><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </li>
-            <li class="run-step" data-step="1">
-              <span class="run-ic"><img src="/assets/icons/claude.svg" alt="" width="18" height="18"></span>
-              <span class="run-txt"><b>Claude scores the fit</b><span class="run-d" data-f="score"></span><span class="run-meter"><i></i></span></span>
-              <span class="run-st" aria-hidden="true"><i class="run-spin"></i><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </li>
-            <li class="run-step" data-step="2">
-              <span class="run-ic"><img src="/assets/icons/apify-icon.svg" alt="" width="18" height="18"></span>
-              <span class="run-txt"><b>Research pulled</b><span class="run-d" data-f="research"></span></span>
-              <span class="run-st" aria-hidden="true"><i class="run-spin"></i><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </li>
-            <li class="run-step" data-step="3">
-              <span class="run-ic"><img class="ic-ink" src="/assets/icons/openai.svg" alt="" width="18" height="18"></span>
-              <span class="run-txt"><b>Reply drafted</b><span class="run-d" data-f="reply"></span></span>
-              <span class="run-st" aria-hidden="true"><i class="run-spin"></i><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </li>
-            <li class="run-step" data-step="4">
-              <span class="run-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
-              <span class="run-txt"><b>Call booked</b><span class="run-d" data-f="booked"></span></span>
-              <span class="run-st" aria-hidden="true"><i class="run-spin"></i><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </li>
-          </ol>
-          <div class="run-foot" aria-hidden="true">
-            <span>Finished in <b data-f="time">0.0s</b></span>
-            <span>People involved <b>0</b></span>
-          </div>
-        </figure>
+        <div class="orb" data-orb role="img" aria-label="A round character with two eyes that follow your pointer">
+          <div class="orb-face" aria-hidden="true"><span></span><span></span></div>
+          <canvas aria-hidden="true"></canvas>
+        </div>
       </div>
     </div>
   </section>
@@ -505,105 +430,7 @@
 </footer>
 
 <script src="/assets/site.js"></script>
-<script>
-/* Hero run card: plays one automation step by step, then the next lead. */
-(() => {
-  const card = document.querySelector('[data-run]');
-  if (!card) return;
-  const leads = [
-    { lead: 'Maria G., med spa in Austin', score: 92, research: 'Website, 214 Google reviews, Instagram', reply: '“Hi Maria, loved your before-and-after posts…”', booked: 'Thu 10:30, added to the CRM', time: 11.8 },
-    { lead: 'Dev R., roofing company in Tampa', score: 88, research: 'Website, 96 reviews, two crews', reply: '“Hi Dev, saw you cover all of Tampa Bay…”', booked: 'Fri 2:00, added to the CRM', time: 9.4 },
-    { lead: 'Lena K., online store on Shopify', score: 95, research: 'Store, 1,200 products, ads running', reply: '“Hi Lena, your catalog is a great fit…”', booked: 'Mon 9:15, added to the CRM', time: 12.6 }
-  ];
-  const steps = [...card.querySelectorAll('.run-step')];
-  const list = card.querySelector('.run-steps');
-  const meter = card.querySelector('.run-meter i');
-  const status = card.querySelector('[data-status]');
-  const pauseBtn = card.querySelector('[data-pause]');
-  const f = (name) => card.querySelector(`[data-f="${name}"]`);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const STEP = 1100, HOLD = 2600;
-  let n = 0, i = -1, timer = 0, paused = false, visible = true, typing = 0;
-
-  const fill = (d) => {
-    f('lead').textContent = d.lead;
-    f('score').textContent = `Fit score ${d.score} out of 100`;
-    f('research').textContent = d.research;
-    f('reply').textContent = d.reply;
-    f('booked').textContent = d.booked;
-  };
-  const typeOut = (el, text) => {
-    clearInterval(typing);
-    let k = 0;
-    el.textContent = '';
-    typing = setInterval(() => { el.textContent = text.slice(0, ++k); if (k >= text.length) clearInterval(typing); }, 22);
-  };
-  const progress = (k) => list.style.setProperty('--rp', Math.max(0, Math.min(1, k / (steps.length - 1))));
-  const showDone = (d) => {
-    fill(d);
-    steps.forEach((s) => { s.classList.remove('is-on'); s.classList.add('is-ok'); });
-    meter.style.setProperty('--v', d.score / 100);
-    progress(steps.length - 1);
-    f('time').textContent = d.time.toFixed(1) + 's';
-    card.classList.add('is-done');
-    status.textContent = 'Done';
-  };
-  const reset = () => {
-    steps.forEach((s) => s.classList.remove('is-on', 'is-ok'));
-    meter.style.setProperty('--v', 0);
-    progress(0);
-    card.querySelectorAll('.run-d').forEach((el) => { el.textContent = ''; });
-    f('time').textContent = '0.0s';
-    card.classList.remove('is-done');
-    status.textContent = 'Running';
-  };
-
-  if (reduce) { showDone(leads[0]); pauseBtn.hidden = true; return; }
-
-  const tick = () => {
-    clearTimeout(timer);
-    if (paused || !visible) return;
-    const d = leads[n];
-    if (i === steps.length) {           // finished run: fade, then the next lead
-      card.classList.add('is-reset');
-      timer = setTimeout(() => { n = (n + 1) % leads.length; i = -1; reset(); card.classList.remove('is-reset'); tick(); }, 500);
-      return;
-    }
-    if (i >= 0) { steps[i].classList.remove('is-on'); steps[i].classList.add('is-ok'); }
-    i += 1;
-    if (i < steps.length) {
-      const s = steps[i], field = s.querySelector('.run-d').dataset.f;
-      s.classList.add('is-on');
-      progress(i);
-      if (field === 'reply') typeOut(f('reply'), d.reply);
-      else f(field).textContent = field === 'score' ? `Fit score ${d.score} out of 100` : d[field];
-      if (field === 'score') requestAnimationFrame(() => meter.style.setProperty('--v', d.score / 100));
-      f('time').textContent = (d.time * (i + 1) / steps.length).toFixed(1) + 's';
-      timer = setTimeout(tick, STEP);
-    } else {
-      f('time').textContent = d.time.toFixed(1) + 's';
-      card.classList.add('is-done');
-      status.textContent = 'Done';
-      timer = setTimeout(tick, HOLD);
-    }
-  };
-
-  pauseBtn.addEventListener('click', () => {
-    paused = !paused;
-    card.classList.toggle('is-paused', paused);
-    pauseBtn.setAttribute('aria-pressed', String(paused));
-    pauseBtn.setAttribute('aria-label', paused ? 'Play the demo' : 'Pause the demo');
-    if (!card.classList.contains('is-done')) status.textContent = paused ? 'Paused' : 'Running';
-    tick();
-  });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; tick(); }).observe(card);
-  }
-  document.addEventListener('visibilitychange', () => { visible = !document.hidden; tick(); });
-  reset();
-  timer = setTimeout(tick, 900);
-})();
-</script>
+<script src="/assets/orb.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
