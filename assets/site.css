@@ -1,0 +1,347 @@
+/*
+  Omar Flores · shared site shell (index.html, about.html). Hand-written, no libraries.
+  Type   Montserrat (headings, labels, buttons, logo) · Poppins (body) · Lora (the name)
+  Theme  html[data-theme="dark" | "light"], switched by site.js with a circular reveal.
+         The footer is always the dark, grained panel, so the end of the page is plain in both themes.
+  System one pill button (solid ink with an arrow) + one outline pill + round icon buttons;
+         one radius scale (10 / 18 / 28 / pill); accent orange for the logo, the active tab and focus only.
+*/
+
+/* ---------- Tokens ---------- */
+:root{
+  --serif:"Lora", Georgia, "Times New Roman", serif;
+  --display:"Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans:"Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pad:clamp(20px, 5vw, 64px);
+  --max:1200px;
+  --r-sm:10px;
+  --radius:18px;
+  --r-lg:28px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --nav-h:72px;
+}
+:root,[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0e0e0d;
+  --bg-2:#141413;
+  --surface:#171716;
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.16);
+  --ink:#f3f1eb;
+  --ink-2:#cfcbc1;
+  --muted:#a29d92;
+  --accent:#f0592c;
+  --on-accent:#1a0b05;
+  --dot-ink:#f1ede3;
+  --sig-ink:#f3f1eb;
+  --btn-bg:#f3f1eb;
+  --btn-fill:#f0592c;
+  --btn-fill-ink:#121211;
+  --btn-ink:#121211;
+  --btn-hover:#ffffff;
+  --mono-logo:#d9d5cb;
+  --shadow:rgba(0,0,0,.55);
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f6f4ef;
+  --bg-2:#efece5;
+  --surface:#fffdf9;
+  --line:rgba(24,20,14,.1);
+  --line-2:rgba(24,20,14,.2);
+  --ink:#151412;
+  --ink-2:#36332d;
+  --muted:#686359;
+  --accent:#d94a1e;
+  --on-accent:#fff;
+  --dot-ink:#1a1815;
+  --sig-ink:#191916;
+  --btn-bg:#151412;
+  --btn-fill:#d94a1e;
+  --btn-fill-ink:#ffffff;
+  --btn-ink:#f6f4ef;
+  --btn-hover:#000000;
+  --mono-logo:#2b2824;
+  --shadow:rgba(60,40,20,.18);
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:400 1.0625rem/1.68 var(--sans);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;overflow-x:clip;
+}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+p{margin:0;text-wrap:pretty}
+ul,ol{list-style:none;margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:var(--r-sm)}
+[id]{scroll-margin-top:96px}
+
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:700;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+h2{font-size:clamp(2.125rem, 1.35rem + 3vw, 3.75rem);line-height:1.05}
+h3{font-size:clamp(1.25rem, 1.1rem + .5vw, 1.5rem);line-height:1.25;letter-spacing:-.02em}
+.small{font-size:.9375rem;line-height:1.6;color:var(--muted)}
+
+.wrap{width:min(var(--max), 100% - 2 * var(--pad));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.nowrap{white-space:nowrap}
+
+.skip{
+  position:fixed;left:16px;top:12px;z-index:100;padding:12px 18px;border-radius:var(--r-sm);
+  background:var(--accent);color:var(--on-accent);font:600 .9375rem/1 var(--display);transform:translateY(-200%);
+}
+.skip:focus{transform:none}
+
+/* Smooth theme change where View Transitions are missing */
+html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after{
+  transition:background-color .5s ease, color .5s ease, border-color .5s ease, fill .5s ease !important;
+}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* ---------- Buttons: one pill, one outline pill, round icon buttons ---------- */
+.btn{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:48px;padding:0 22px;border-radius:999px;border:1px solid transparent;
+  font:600 .9375rem/1 var(--display);letter-spacing:-.005em;white-space:nowrap;cursor:pointer;
+  transition:transform .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease);
+}
+/* The fill: a circle that grows from the exact point the pointer came in, and shrinks back out where it leaves. */
+.btn-fill{
+  position:absolute;left:var(--x, 50%);top:var(--y, 50%);z-index:-1;
+  width:var(--d, 300px);aspect-ratio:1;border-radius:50%;
+  background:var(--btn-fill);pointer-events:none;
+  transform:translate(-50%,-50%) scale(0);
+  transition:transform .55s cubic-bezier(.22,.9,.25,1);
+}
+.btn.is-hot .btn-fill{transform:translate(-50%,-50%) scale(1)}
+/* The label: every letter rolls up to a fresh copy of itself, one after another. */
+.btn-roll{display:inline-flex}
+.btn-ch{display:inline-block;height:1.3em;overflow:hidden;line-height:1.3}
+.btn-ch > span{display:block;transition:transform .5s cubic-bezier(.76,0,.24,1);transition-delay:calc(var(--i) * 16ms)}
+.btn.is-hot .btn-ch > span{transform:translateY(-100%)}
+.btn:active{transform:scale(.96);transition-duration:.1s}
+.btn-primary{background:var(--btn-bg);color:var(--btn-ink)}
+.btn-primary.is-hot{color:var(--btn-fill-ink)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line-2);--btn-fill:var(--ink)}
+.btn-outline.is-hot{color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible .btn-fill{transform:translate(-50%,-50%) scale(1)}
+.btn-primary:focus-visible{color:var(--btn-fill-ink)}
+.btn-outline:focus-visible{color:var(--bg)}
+@media (prefers-reduced-motion:reduce){
+  .btn-fill,.btn-ch > span{transition:none}
+  .btn.is-hot .btn-ch > span{transform:none}
+}
+.btn:disabled{opacity:.6;cursor:progress}
+
+.icon-btn{
+  width:44px;height:44px;padding:0;border-radius:999px;display:inline-grid;place-items:center;cursor:pointer;
+  color:var(--ink);background:transparent;border:1px solid var(--line-2);
+  transition:transform .25s var(--ease), border-color .25s, background-color .25s;
+}
+.icon-btn:hover{transform:translateY(-2px);border-color:var(--ink)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:18px;height:18px}
+
+/* Links that draw an underline */
+.ulink{
+  background:linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat;
+  transition:background-size .45s var(--ease), color .2s;padding-bottom:2px;
+}
+.ulink:hover{background-size:100% 1px}
+
+.mi{display:inline-block;width:20px;height:20px;flex:none}
+
+/* Small social icons: the hero and the about page use the same pattern */
+.socials{display:flex;gap:10px}
+.social{
+  width:44px;height:44px;border-radius:999px;display:grid;place-items:center;
+  border:1px solid var(--line-2);color:var(--ink-2);
+  transition:transform .25s var(--ease), color .25s, border-color .25s;
+}
+.social svg{width:18px;height:18px}
+.social:hover{transform:translateY(-2px);color:var(--ink);border-color:var(--ink)}
+.social:active{transform:scale(.94)}
+
+/* ---------- Navbar: a full-width bar on the page's edges, with tabs ---------- */
+.nav-wrap{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid transparent;transition:background-color .35s, border-color .35s}
+.nav-wrap.is-scrolled{
+  background:color-mix(in oklab, var(--bg) 84%, transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  border-bottom-color:var(--line);
+}
+.navbar{height:var(--nav-h);display:flex;align-items:center;gap:24px}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);flex:none}
+.logo-mark{font:italic 800 1.5rem/1 var(--display);letter-spacing:-.09em;color:var(--accent);padding-right:.08em}
+.logo-name{font:700 1.0625rem/1 var(--display);letter-spacing:-.03em}
+.logo-dot{color:var(--accent)}
+
+.nav-tabs{
+  position:relative;display:flex;gap:2px;margin-inline:auto;padding:4px;border-radius:999px;
+  border:1px solid var(--line);background:color-mix(in oklab, var(--surface) 70%, transparent);
+}
+.tab-ind{
+  position:absolute;top:4px;left:0;height:calc(100% - 8px);width:0;border-radius:999px;
+  background:var(--ink);opacity:0;pointer-events:none;
+  transition:transform .45s var(--ease), width .45s var(--ease), opacity .25s;
+}
+.nav-tabs a{
+  position:relative;z-index:1;display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;
+  font:500 .9375rem/1 var(--sans);color:var(--ink-2);transition:color .3s;
+}
+.nav-tabs a:hover{color:var(--ink)}
+/* dark-on-ink text only where the pill actually is: with the JS indicator that is .is-active (it follows the pointer),
+   without it the current page gets a static pill. Tying the colour to aria-current blacked out "About" on about.html
+   whenever the pill moved to another tab, and while the pill was still sliding in on load. */
+.nav-tabs a.is-active,.nav-tabs:not(.has-ind) a[aria-current="page"]{color:var(--bg)}
+.nav-tabs:not(.has-ind) a[aria-current="page"]{background:var(--ink)}
+.nav-actions{display:flex;align-items:center;gap:10px;flex:none}
+.nav-cta{min-height:44px}
+.theme-toggle .i-sun{display:none}
+[data-theme="dark"] .theme-toggle .i-sun{display:block}
+[data-theme="dark"] .theme-toggle .i-moon{display:none}
+.menu-toggle{display:none}
+.menu-toggle .i-close{display:none}
+.menu-toggle[aria-expanded="true"] .i-close{display:block}
+.menu-toggle[aria-expanded="true"] .i-menu{display:none}
+
+@media (max-width:960px){
+  .navbar{gap:10px}
+  .menu-toggle{display:inline-grid}
+  .nav-actions{margin-left:auto}
+  .nav-tabs{
+    position:fixed;left:0;right:0;top:var(--nav-h);bottom:0;margin:0;padding:16px var(--pad) 40px;
+    flex-direction:column;gap:0;border:0;border-radius:0;border-top:1px solid var(--line);
+    background:var(--bg);
+    opacity:0;visibility:hidden;transform:translateY(-8px);
+    transition:opacity .25s var(--ease), transform .3s var(--ease), visibility 0s linear .3s;
+  }
+  .nav-tabs.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease), transform .3s var(--ease)}
+  .nav-tabs a{display:flex;min-height:64px;padding:0;font:600 1.5rem/1 var(--display);letter-spacing:-.02em;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0}
+  .nav-tabs a.is-active,.nav-tabs a[aria-current="page"],.nav-tabs:not(.has-ind) a[aria-current="page"]{color:var(--accent);background:none}
+  .tab-ind{display:none}
+  body.menu-open{overflow:hidden}
+  /* a backdrop filter would trap the fixed panel inside the bar */
+  .menu-open .nav-wrap{background:var(--bg);border-bottom-color:var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (max-width:480px){
+  .logo-name{display:none}
+  .nav-cta{padding:0 16px}
+}
+
+/* ---------- Footer: dark, grained, plainly the end of the page ---------- */
+.site-footer{
+  position:relative;isolation:isolate;color:var(--ink);
+  background:#121211;border-top:1px solid rgba(255,255,255,.1);
+  padding-block:clamp(64px, 8vw, 104px) 32px;
+}
+.site-footer::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+.foot-top{
+  display:grid;grid-template-columns:minmax(0,4.2fr) minmax(0,7.8fr);gap:28px 48px;align-items:end;
+  padding-bottom:clamp(48px, 6vw, 72px);border-bottom:1px solid var(--line);
+}
+.foot-top h2{font:700 clamp(2.25rem, 1.8rem + 1.6vw, 3rem)/1.05 var(--display);letter-spacing:-.035em;margin-bottom:14px}
+.foot-top p{color:var(--ink-2);max-width:24em}
+.nl-form label{display:block;font:600 1rem/1 var(--display);color:var(--ink);margin-bottom:14px}
+.nl-row{display:flex;gap:14px}
+.nl-row input{
+  flex:1;min-width:0;min-height:60px;padding:0 24px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--ink);font-size:1.0625rem;
+  transition:border-color .2s, box-shadow .2s, background-color .2s;
+}
+.nl-row input::placeholder{color:var(--muted)}
+.nl-row input:hover{border-color:rgba(255,255,255,.28)}
+.nl-row input:focus{outline:none;border-color:var(--ink);background:rgba(255,255,255,.06);box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+.nl-row .btn{min-height:60px;padding:0 28px;font-size:1rem}
+.nl-status{min-height:1.6em;margin-top:10px;font-size:.9375rem;color:var(--muted)}
+.nl-status.is-error{color:#ff8a65}
+
+.foot-grid{
+  display:grid;grid-template-columns:minmax(0,4.2fr) repeat(3, minmax(0,2.6fr));gap:40px 32px;
+  padding-block:clamp(48px, 6vw, 72px);border-bottom:1px solid var(--line);
+}
+.foot-tag{font:500 1.125rem/1.55 var(--sans);color:var(--ink-2)}
+.foot-label{font:700 .8125rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.foot-grid ul{display:grid;gap:4px}
+.foot-grid li a{overflow-wrap:anywhere;display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);transition:color .2s}
+.foot-grid li a:hover{color:var(--accent)}
+.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding-top:24px;font-size:.9375rem;color:var(--muted)}
+.foot-bottom .legal{display:flex;flex-wrap:wrap;gap:0 24px;margin-left:auto}
+.foot-bottom a{display:inline-flex;align-items:center;min-height:44px;transition:color .2s}
+.foot-bottom a:hover{color:var(--ink)}
+.place{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:500}
+.place svg{width:18px;height:18px;color:var(--accent)}
+.foot-note{width:100%;font-size:.8125rem;color:var(--muted);opacity:.85}
+
+@media (max-width:900px){
+  .foot-top{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:repeat(3, minmax(0,1fr))}
+  .foot-tag{grid-column:1 / -1}
+}
+@media (max-width:560px){
+  .nl-row{flex-direction:column}
+  .nl-row .btn{width:100%}
+  .foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px}
+  .foot-grid > div:last-child{grid-column:1 / -1}
+  .foot-bottom{flex-direction:column;align-items:flex-start;gap:0}
+  .foot-bottom .legal{margin-left:0}
+}
+
+/* ---------- Signature (Omar's own SVG and timing; ink follows the theme) ---------- */
+.of-signature {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  margin: 25px 0 0 -7px;
+  color: var(--sig-ink);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .of-signature.waiting {
+    visibility: hidden;
+  }
+
+  .of-signature.signing path {
+    stroke-dasharray: 1 1;
+    animation: of-sign-name
+      var(--duration)
+      var(--start)
+      cubic-bezier(.35,.05,.35,1)
+      backwards;
+  }
+
+  .of-signature path:nth-child(1) { --start: 0ms;    --duration: 450ms; }
+  .of-signature path:nth-child(2) { --start: 450ms;  --duration: 190ms; }
+  .of-signature path:nth-child(3) { --start: 690ms;  --duration: 115ms; }
+  .of-signature path:nth-child(4) { --start: 830ms;  --duration: 150ms; }
+  .of-signature path:nth-child(5) { --start: 995ms;  --duration: 90ms;  }
+  .of-signature path:nth-child(6) { --start: 1100ms; --duration: 460ms; }
+  .of-signature path:nth-child(7) { --start: 1640ms; --duration: 290ms; }
+
+  @keyframes of-sign-name {
+    from { stroke-dashoffset: 1; opacity: 0; }
+    2%   { opacity: 1; }
+    to   { stroke-dashoffset: 0; opacity: 1; }
+  }
+}
+
+/* ---------- Entrance (one, on load) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .m-enter [data-enter] .enter{animation:rise .9s var(--ease) both;animation-delay:calc(var(--d, 0) * 80ms + 80ms)}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
