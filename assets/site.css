@@ -1,9 +1,9 @@
 /*
   Omar Flores · shared site shell (index.html, about.html). Hand-written, no libraries.
-  Type   Montserrat (headings, labels, buttons, logo) · Poppins (body) · Lora (the name)
+  Type   Montserrat (headings, labels, buttons, logo) · Poppins (body) · Lora (pull quotes) · Bricolage Grotesque (big numbers)
   Theme  html[data-theme="dark" | "light"], switched by site.js with a circular reveal.
          The footer is always the dark, grained panel, so the end of the page is plain in both themes.
-  System one pill button (solid ink with an arrow) + one outline pill + round icon buttons;
+  System one solid pill button + one outline pill + round icon buttons;
          one radius scale (10 / 18 / 28 / pill); accent orange for the logo, the active tab and focus only.
 */
 
