@@ -12,9 +12,12 @@
   if (!canvas) return;
 
   const VERT = 'attribute vec2 a_position;void main(){gl_Position=vec4(a_position,0.0,1.0);}';
-  const FRAG = `
+  // Edges are anti-aliased over one device pixel, so the orb stays sharp at any size.
+  // AAW(d) is how much d changes across a pixel: fwidth when the GPU has derivatives.
+  const FRAG_BODY = `
 precision highp float;
 uniform vec2 u_resolution;
+uniform float u_px;
 uniform vec2 u_look;
 uniform float u_blink;
 uniform vec3 u_body;
@@ -34,7 +37,8 @@ float eyeMask(vec3 n, vec3 e, vec3 right, vec3 up, float halfH, float rad) {
   float y = dot(n, up) - dot(e, up);
   y -= clamp(y, -halfH, halfH);
   float d = length(vec2(x, y)) - rad;
-  float fill = 1.0 - smoothstep(-0.01, 0.01, d);
+  float w = max(AAW(d), 1e-5);
+  float fill = clamp(0.5 - d / w, 0.0, 1.0);
   return fill * smoothstep(0.12, 0.32, facing);
 }
 
@@ -43,7 +47,7 @@ void main() {
   uv.x *= u_resolution.x / max(u_resolution.y, 1.0);
   vec2 p = uv / 0.94;
   float r2 = dot(p, p);
-  float edge = 1.0 - smoothstep(0.985, 1.012, sqrt(max(r2, 0.0)));
+  float edge = clamp((1.0 - sqrt(max(r2, 0.0))) / u_px + 0.5, 0.0, 1.0);
   if (edge <= 0.001) { gl_FragColor = vec4(0.0); return; }
   vec3 n = normalize(vec3(p, sqrt(max(1.0 - r2, 0.0))));
 
@@ -66,6 +70,9 @@ void main() {
     premultipliedAlpha: false, powerPreference: 'low-power',
   });
   if (!gl) return; // the CSS face stays
+  const FRAG = gl.getExtension('OES_standard_derivatives')
+    ? '#extension GL_OES_standard_derivatives : enable\n#define AAW(d) fwidth(d)\n' + FRAG_BODY
+    : '#define AAW(d) (u_px / max(n.z, 0.2))\n' + FRAG_BODY;
 
   let program, vs, fs, buf, u = {};
   const compile = (type, src) => {
@@ -90,9 +97,8 @@ void main() {
     const loc = gl.getAttribLocation(program, 'a_position');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ['u_resolution', 'u_look', 'u_blink', 'u_body', 'u_eye']) u[n] = gl.getUniformLocation(program, n);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    for (const n of ['u_resolution', 'u_px', 'u_look', 'u_blink', 'u_body', 'u_eye']) u[n] = gl.getUniformLocation(program, n);
+    gl.disable(gl.BLEND); // one opaque pass: write colour and coverage straight
     gl.viewport(0, 0, canvas.width, canvas.height);
     return true;
   };
@@ -124,11 +130,16 @@ void main() {
   let soloUntil = performance.now() + SOLO_MS; // a short hello on load
   let nextGlance = 0, nextBlink = 900 + Math.random() * 1200, blinkAt = -1e4, clock = 0;
 
+  // exact device pixels when the browser reports them, so the canvas is never rescaled
+  let devW = 0, devH = 0;
   const resize = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, 3);
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return false;
-    const W = Math.max(1, Math.floor(w * dpr)), H = Math.max(1, Math.floor(h * dpr));
+    const rw = Math.round(w * dpr), rh = Math.round(h * dpr);
+    // trust the reported size only while it still matches this ratio (it goes stale on zoom)
+    const exact = devW && Math.abs(devW - rw) <= 2 && Math.abs(devH - rh) <= 2;
+    const W = Math.max(1, exact ? devW : rw), H = Math.max(1, exact ? devH : rh);
     if (W === canvas.width && H === canvas.height) return false;
     canvas.width = W;
     canvas.height = H;
@@ -142,6 +153,7 @@ void main() {
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(u.u_resolution, canvas.width, canvas.height);
+    gl.uniform1f(u.u_px, 2 / (0.94 * canvas.height));
     gl.uniform2f(u.u_look, look.x, look.y);
     gl.uniform1f(u.u_blink, b);
     gl.uniform3f(u.u_body, body[0], body[1], body[2]);
@@ -212,7 +224,15 @@ void main() {
     if (onScreen) wake();
   }, { passive: true });
 
-  new ResizeObserver(() => { if (resize()) redraw(); }).observe(host);
+  const ro = new ResizeObserver((entries) => {
+    const box = entries[0].devicePixelContentBoxSize;
+    if (box && box[0]) { devW = box[0].inlineSize; devH = box[0].blockSize; }
+    if (resize()) redraw();
+  });
+  // a zoom or a move to another screen changes the ratio without a resize
+  const watchDpr = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => { if (resize()) redraw(); watchDpr(); }, { once: true });
+  watchDpr();
+  try { ro.observe(canvas, { box: 'device-pixel-content-box' }); } catch { ro.observe(canvas); }
   new IntersectionObserver(([e]) => { onScreen = e ? e.isIntersecting : true; wake(); }).observe(host);
   document.addEventListener('visibilitychange', wake);
   reduceMq.addEventListener('change', redraw);
